@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agriculture Company Database System | ITEC-211</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #1b5e20;
+      --primary-light: #e8f5e9;
+      --accent: #2e7d32;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1fae5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+    header p { opacity: 0.92; font-size: 1rem; }
+    .container {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.3rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--accent);
+    }
+    .card h3 { color: var(--primary); margin-bottom: 0.4rem; font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .section {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .section h2 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 0.5rem;
+    }
+    .controls {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    tr:hover { background-color: #f9fafb; }
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Agriculture Company Database System</h1>
+    <p>ITEC-211 Relational Database Project — Jazan University</p>
+  </header>
+
+  <div class="container">
+
+    <div class="grid">
+      <div class="card">
+        <h3>1. Farmers</h3>
+        <p>Stores farmer profiles and contact records (<code>Farmer_ID</code> PK).</p>
+      </div>
+      <div class="card">
+        <h3>2. Farms</h3>
+        <p>Links farms and locations to owners (<code>Farm_ID</code> PK, <code>Farmer_ID</code> FK).</p>
+      </div>
+      <div class="card">
+        <h3>3. Crops</h3>
+        <p>Tracks cultivated crops per farm (<code>Crop_ID</code> PK, <code>Farm_ID</code> FK).</p>
+      </div>
+      <div class="card">
+        <h3>4. Sales</h3>
+        <p>Records crop sales quantities and revenue (<code>Sale_ID</code> PK, <code>Crop_ID</code> FK).</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Full JOIN Report (Farmers → Farms → Crops → Sales)</h2>
+      <div class="controls">
+        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search by Farmer, Farm, Location, or Crop..." />
+      </div>
+      <table id="reportTable">
+        <thead>
+          <tr>
+            <th>Farmer Name</th>
+            <th>Farm Name</th>
+            <th>Location</th>
+            <th>Crop Name</th>
+            <th>Quantity Sold</th>
+            <th>Total Amount (SAR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SAAD</td>
+            <td>AL-WAHA FARM</td>
+            <td><span class="badge">JAZAN</span></td>
+            <td>Tomato</td>
+            <td>50.00</td>
+            <td>225.00</td>
+          </tr>
+          <tr>
+            <td>AHMED</td>
+            <td>GREEN FARM</td>
+            <td><span class="badge">ABU ARISH</span></td>
+            <td>Mango</td>
+            <td>20.00</td>
+            <td>160.00</td>
+          </tr>
+          <tr>
+            <td>SAUDE</td>
+            <td>AL-NAKHEEL FARM</td>
+            <td><span class="badge">JAZAN</span></td>
+            <td>Cucumber</td>
+            <td>40.00</td>
+            <td>140.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Sales &amp; Crops Summary (JOIN Query)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Sale ID</th>
+            <th>Sale Date</th>
+            <th>Crop Name</th>
+            <th>Quantity Sold</th>
+            <th>Total Amount (SAR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>401</td>
+            <td>2026-11-18</td>
+            <td>Tomato</td>
+            <td>50.00</td>
+            <td>225.00</td>
+          </tr>
+          <tr>
+            <td>402</td>
+            <td>2026-12-03</td>
+            <td>Mango</td>
+            <td>20.00</td>
+            <td>160.00</td>
+          </tr>
+          <tr>
+            <td>403</td>
+            <td>2026-11-14</td>
+            <td>Cucumber</td>
+            <td>40.00</td>
+            <td>140.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <footer>
+    Prepared by: <strong>Sanad (20260983)</strong>, <strong>Ziyad (202601248)</strong>, and <strong>Faris (202608947)</strong><br />
+    Source Repository: <a href="https://github.com/fzs26/agriculture-company-db" target="_blank">github.com/fzs26/agriculture-company-db</a>
+  </footer>
+
+  <script>
+    function filterTable() {
+      const filter = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll("#reportTable tbody tr");
+      rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+
+</body>
+</html>
